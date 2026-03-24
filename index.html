@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="สื่อการเรียนรู้ชีววิทยา เรื่องเนื้อเยื่อพืช - Biology Quiz Game">
+    <title>เนื้อเยื่อพืช - Biology Quiz</title>
+    <!-- Favicon -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt for Thai text -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        html,
+        body {
+            font-family: 'Prompt', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        }
+
+        .animate-pop {
+            animation: pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes pop {
+            0% {
+                transform: scale(0.95);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .option-btn {
+            transition: all 0.2s ease-in-out;
+        }
+        
+        .option-btn:hover:not(:disabled) {
+            transform: translateX(8px);
+            border-color: #10b981;
+            background-color: #ecfdf5;
+        }
+        
+        .option-btn.selected-correct {
+            background-color: #10b981;
+            color: white;
+            border-color: #059669;
+        }
+        
+        .option-btn.selected-wrong {
+            background-color: #ef4444;
+            color: white;
+            border-color: #dc2626;
+        }
+        
+        .option-btn.reveal-correct {
+            background-color: #ecfdf5;
+            border-color: #10b981;
+            color: #047857;
+            border-width: 2px;
+        }
+    </style>
+</head>
+
+<body class="bg-gradient-to-br from-green-900 via-emerald-800 to-teal-900 min-h-screen text-slate-800 flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="bg-white/10 backdrop-blur-md border-b border-white/20 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-emerald-500 flex items-center justify-center text-white shadow-lg">
+                        <i class="fa-solid fa-leaf text-xl"></i>
+                    </div>
+                    <span class="font-bold text-white text-lg sm:text-xl tracking-wide">BioQuiz</span>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#learn" class="text-emerald-100 hover:text-white transition-colors text-sm sm:text-base font-medium">ทบทวนความรู้</a>
+                    <a href="#quiz" class="text-emerald-100 hover:text-white transition-colors text-sm sm:text-base font-medium">ทำแบบทดสอบ</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow flex items-center justify-center p-4 sm:p-6 lg:p-8">
+        <div class="w-full max-w-4xl glass-panel rounded-3xl overflow-hidden animate-pop">
+            
+            <!-- Header Section -->
+            <div class="bg-gradient-to-r from-emerald-500 to-teal-600 p-8 sm:p-12 text-center relative overflow-hidden">
+                <!-- Decorative elements -->
+                <div class="absolute top-0 left-0 w-32 h-32 bg-white/10 rounded-full -translate-x-16 -translate-y-16 blur-2xl"></div>
+                <div class="absolute bottom-0 right-0 w-40 h-40 bg-black/10 rounded-full translate-x-12 translate-y-12 blur-2xl"></div>
+                
+                <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 relative z-10 drop-shadow-md">
+                    เนื้อเยื่อพืช (Plant Tissues)
+                </h1>
+                <p class="text-emerald-50 text-base sm:text-lg md:text-xl mb-2 relative z-10 font-medium">
+                    วิชา ชีววิทยา 3 ระดับชั้น ม.5
+                </p>
+                <div class="inline-flex items-center gap-2 bg-white/20 px-4 py-2 rounded-full backdrop-blur-sm border border-white/30 text-white text-sm sm:text-base relative z-10 mt-3">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                    <span>สอนโดย: <strong>ครูเมรินทร์ สิทธิบุญมี</strong></span>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="p-6 sm:p-8 md:p-10 bg-slate-50">
+                
+                <!-- Learn Section -->
+                <section id="learn" class="mb-12">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-8 h-8 rounded-lg bg-teal-100 text-teal-600 flex items-center justify-center">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold text-slate-800 border-b-2 border-teal-200 pb-1 inline-block">ทบทวนความรู้ (Learn)</h2>
+                    </div>
+                    <div class="text-slate-600 mb-6 leading-relaxed space-y-4">
+                        <p>
+                            เซลล์พืชหลายๆ เซลล์ที่มีลักษณะคล้ายคลึงกันจะมารวมกลุ่มกันเพื่อทำหน้าที่เฉพาะ เรียกว่า <strong>เนื้อเยื่อพืช (Plant Tissue)</strong> โดยสามารถแบ่งตามความสามารถในการแบ่งเซลล์ได้เป็น 2 กลุ่มใหญ่ คือ เนื้อเยื่อเจริญ และ เนื้อเยื่อถาวร
+                        </p>
+                    </div>
+
+                    <!-- Dynamic Examples Container -->
+                    <div id="example-container" class="space-y-6">
+                        <!-- Content will be injected here via JS -->
+                    </div>
+                </section>
+
+                <hr class="border-slate-200 mb-12">
+
+                <!-- Quiz Section -->
+                <section id="quiz" class="relative">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                            <i class="fa-solid fa-list-check"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold text-slate-800 border-b-2 border-emerald-200 pb-1 inline-block">แบบทดสอบทบทวนความเข้าใจ</h2>
+                    </div>
+                    
+                    <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm transition-all hover:shadow-md">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-500 bg-emerald-50 px-3 py-1 rounded-full">Question</span>
+                            <button onclick="loadQuiz()" class="text-slate-400 hover:text-emerald-500 transition-colors tooltip flex items-center gap-2" title="สุ่มโจทย์ใหม่">
+                                <span class="text-sm font-medium hidden sm:inline">สุ่มข้อใหม่</span>
+                                <i class="fa-solid fa-rotate-right"></i>
+                            </button>
+                        </div>
+                        
+                        <!-- Question Text -->
+                        <p id="quiz-question" class="text-lg sm:text-xl text-slate-700 font-medium mb-6 leading-relaxed">
+                            กำลังโหลดคำถาม...
+                        </p>
+
+                        <!-- Answer Options Area -->
+                        <div id="quiz-options" class="flex flex-col gap-3">
+                            <!-- Buttons injected by JS -->
+                        </div>
+
+                        <!-- Result Display -->
+                        <div id="result" class="hidden mt-6 rounded-xl overflow-hidden transition-all duration-300">
+                            <!-- JS will inject result content here -->
+                        </div>
+                        
+                        <div id="next-btn-container" class="hidden mt-6 text-center">
+                            <button onclick="loadQuiz()" class="bg-teal-600 hover:bg-teal-700 text-white font-semibold py-3 px-8 rounded-lg shadow-md hover:shadow-lg transition-all active:scale-95 inline-flex items-center gap-2">
+                                <span>ข้อต่อไป</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+                
+            </div>
+            
+            <!-- Footer -->
+            <div class="bg-slate-100 py-4 text-center text-slate-500 text-sm">
+                <p>&copy; 2026 สื่อการเรียนรู้วิชาชีววิทยา | ออกแบบสำหรับนักเรียน ม.5</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Data for Content Section (No Math, Pure Theory)
+        const contentData = [
+            {
+                title: "1. เนื้อเยื่อเจริญส่วนปลาย (Apical Meristem)",
+                concept: `เนื้อเยื่อเจริญ (Meristematic tissue) เป็นกลุ่มเซลล์ที่ยังมีชีวิตและ<strong>สามารถแบ่งเซลล์แบบไมโทซิสได้ตลอดเวลา</strong> เซลล์มีขนาดเล็ก นิวเคลียสใหญ่ แวคิวโอลเล็กหรือไม่มีเลย ผนังเซลล์บาง เนื้อเยื่อเจริญส่วนปลายพบได้ที่ปลายยอดและปลายราก <strong>ทำหน้าที่เพิ่มความยาว</strong> (Primary growth) ให้กับลำต้นและรากของพืช`
+            },
+            {
+                title: "2. เนื้อเยื่อเจริญด้านข้าง (Lateral Meristem)",
+                concept: `พบในพืชใบเลี้ยงคู่ส่วนใหญ่และใบเลี้ยงเดี่ยวบางชนิด <strong>ทำหน้าที่เพิ่มความกว้างหรือขยายขนาดเส้นผ่านศูนย์กลาง</strong> (Secondary growth) แบ่งเป็น 2 ชนิดหลัก คือ 
+                <ul class="list-disc list-inside mt-2 space-y-1 text-sm text-slate-600">
+                    <li><strong>Vascular cambium:</strong> แทรกอยู่ระหว่างไซเล็มและโฟลเอ็ม สร้างเนื้อเยื่อลำเลียงทุติยภูมิ (ทำให้เกิดวงปีในต้นไม้)</li>
+                    <li><strong>Cork cambium:</strong> สร้างเซลล์คอร์ก (Cork) เพื่อห่อหุ้มลำต้นและรากแทนเอพิเดอร์มิสที่หลุดลอกไป</li>
+                </ul>`
+            },
+            {
+                title: "3. พาเรงคิมา และ คอลเลงคิมา (Parenchyma & Collenchyma)",
+                concept: `จัดเป็นเนื้อเยื่อถาวรเชิงเดี่ยวที่ยังมีชีวิตอยู่:
+                <ul class="list-disc list-inside mt-2 space-y-1 text-sm text-slate-600">
+                    <li><strong>Parenchyma:</strong> พบมากที่สุดในพืช ผนังเซลล์ปฐมภูมิบางเท่ากันตลอด มีแวคิวโอลขนาดใหญ่ <strong>ทำหน้าที่สะสมอาหาร (แป้ง น้ำมัน)</strong> หรือสังเคราะห์ด้วยแสงได้หากมีคลอโรพลาสต์</li>
+                    <li><strong>Collenchyma:</strong> มีผนังเซลล์ปฐมภูมิหนาไม่สม่ำเสมอ (มักหนาตามมุมเซลล์) <strong>ทำหน้าที่ให้ความแข็งแรงแก่ส่วนที่ยังอ่อนของพืช</strong> เช่น ก้านใบ ลำต้นอ่อน</li>
+                </ul>`
+            },
+            {
+                title: "4. สเกลอเรงคิมา (Sclerenchyma)",
+                concept: `เป็นเนื้อเยื่อถาวรที่<strong>เมื่อเจริญเต็มที่เซลล์จะตาย (ไม่มีโพรโทพลาซึม)</strong> มีผนังเซลล์ทุติยภูมิที่พอกด้วยสารลิกนิน (Lignin) หนามาก ทำหน้าที่ให้ความแข็งแรงแก่โครงสร้างพืช แบ่งเป็น 2 ชนิด:
+                <ul class="list-disc list-inside mt-2 space-y-1 text-sm text-slate-600">
+                    <li><strong>ไฟเบอร์ (Fiber):</strong> เซลล์รูปร่างยาวเรียวแหลม เช่น เส้นใยป่าน กัญชง</li>
+                    <li><strong>สเกลอรีด (Sclereid):</strong> เซลล์รูปร่างหลายแบบ สั้นกว่าไฟเบอร์ พบในกะลามะพร้าว หรือเนื้อผลไม้สากๆ เช่น สาลี่ ฝรั่ง</li>
+                </ul>`
+            },
+            {
+                title: "5. เนื้อเยื่อลำเลียง (Vascular Tissue)",
+                concept: `เป็นเนื้อเยื่อถาวรเชิงซ้อนที่ประกอบด้วยเซลล์หลายชนิดทำงานร่วมกัน:
+                <ul class="list-disc list-inside mt-2 space-y-1 text-sm text-slate-600">
+                    <li><strong>Xylem (ท่อลำเลียงน้ำ):</strong> ประกอบด้วย Tracheid และ Vessel member ซึ่งเป็นเซลล์ที่ตายแล้ว มีลิกนินพอกหนา ทำหน้าที่ลำเลียงน้ำและแร่ธาตุจากรากขึ้นสู่ส่วนต่างๆ</li>
+                    <li><strong>Phloem (ท่อลำเลียงอาหาร):</strong> ประกอบด้วย Sieve tube member (ลำเลียงซูโครส เป็นเซลล์มีชีวิตแต่ไม่มีนิวเคลียส) และ Companion cell (ช่วย Sieve tube ทำงาน)</li>
+                </ul>`
+            }
+        ];
+
+        // Render Content onto the page
+        const exampleContainer = document.getElementById('example-container');
+        contentData.forEach((item) => {
+            const card = document.createElement('div');
+            card.className = "bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow";
+            card.innerHTML = `
+                <h3 class="text-lg sm:text-xl font-bold text-teal-700 mb-3">${item.title}</h3>
+                <div class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                    ${item.concept}
+                </div>
+            `;
+            exampleContainer.appendChild(card);
+        });
+
+        // Data for Quiz (Pure Multiple Choice Content)
+        const quizQuestions = [
+            {
+                question: "เนื้อเยื่อพืชชนิดใดที่มีหน้าที่หลักในการแบ่งเซลล์แบบไมโทซิส เพื่อเพิ่มความยาวของลำต้นและราก?",
+                options: [
+                    "พาเรงคิมา (Parenchyma)",
+                    "เนื้อเยื่อเจริญส่วนปลาย (Apical meristem)",
+                    "เนื้อเยื่อเจริญด้านข้าง (Lateral meristem)",
+                    "สเกลอเรงคิมา (Sclerenchyma)"
+                ],
+                correctIndex: 1,
+                explanation: "เนื้อเยื่อเจริญส่วนปลาย (Apical meristem) พบได้ที่ปลายยอดและปลายราก มีคุณสมบัติแบ่งเซลล์ได้ตลอดเวลา ทำให้พืชมีการเจริญเติบโตปฐมภูมิ (Primary growth) หรือยืดตัวยาวขึ้น"
+            },
+            {
+                question: "ข้อใดกล่าวถูกต้องเกี่ยวกับ สเกลอเรงคิมา (Sclerenchyma)?",
+                options: [
+                    "เป็นเซลล์ที่ยังมีชีวิตและช่วยในการสังเคราะห์ด้วยแสง",
+                    "ทำหน้าที่หลักในการลำเลียงน้ำและแร่ธาตุจากรากขึ้นสู่ใบ",
+                    "เมื่อโตเต็มที่เซลล์จะตาย มีผนังเซลล์หนามากช่วยให้ความแข็งแรง",
+                    "มีแวคิวโอลขนาดใหญ่เพื่อใช้ในการสะสมแป้งและน้ำมัน"
+                ],
+                correctIndex: 2,
+                explanation: "สเกลอเรงคิมา เมื่อโตเต็มที่จะไม่มีชีวิต (เซลล์ตาย) ผนังเซลล์จะมีการพอกของลิกนินหนามาก ทำหน้าที่หลักในการค้ำจุนและให้ความแข็งแรงแก่โครงสร้างของพืช (เช่น ไฟเบอร์ และ สเกลอรีด)"
+            },
+            {
+                question: "ปรากฏการณ์ 'วงปี' ในเนื้อไม้ของพืชใบเลี้ยงคู่ เกิดจากการทำงานของเนื้อเยื่อชนิดใด?",
+                options: [
+                    "วาสคิวลาร์แคมเบียม (Vascular cambium)",
+                    "คอร์กแคมเบียม (Cork cambium)",
+                    "เนื้อเยื่อเจริญเหนือข้อ (Intercalary meristem)",
+                    "เนื้อเยื่อเจริญส่วนปลาย (Apical meristem)"
+                ],
+                correctIndex: 0,
+                explanation: "วาสคิวลาร์แคมเบียม เป็นเนื้อเยื่อเจริญด้านข้างที่จะแบ่งเซลล์สร้างเนื้อเยื่อลำเลียงน้ำ (Secondary Xylem หรือ เนื้อไม้) เพิ่มพูนในแต่ละปี ซึ่งอัตราการเติบโตในแต่ละฤดูที่ต่างกันทำให้เรามองเห็นเป็นวงปี"
+            },
+            {
+                question: "เซลล์ชนิดใดในเนื้อเยื่อผิว (Epidermis) ของใบ ที่มีคลอโรพลาสต์และสามารถควบคุมการเปิด-ปิดเพื่อแลกเปลี่ยนแก๊สได้?",
+                options: [
+                    "เซลล์ขนราก (Root hair cell)",
+                    "เซลล์พาเรงคิมา (Parenchyma cell)",
+                    "เซลล์คุม (Guard cell)",
+                    "เทรคีด (Tracheid)"
+                ],
+                correctIndex: 2,
+                explanation: "เซลล์คุม (Guard cell) เป็นเซลล์เอพิเดอร์มิสที่เปลี่ยนแปลงรูปร่างไป ภายในมีคลอโรพลาสต์สามารถสังเคราะห์ด้วยแสงได้ และทำหน้าที่ควบคุมการเปิดปิดของปากใบเพื่อแลกเปลี่ยนแก๊สและคายน้ำ"
+            },
+            {
+                question: "หากนักเรียนต้องการศึกษาลักษณะของเซลล์ที่ทำหน้าที่ 'สะสมอาหาร' เช่น แป้งในหัวมันฝรั่ง นักเรียนควรเลือกศึกษาจากเนื้อเยื่อชนิดใดเป็นหลัก?",
+                options: [
+                    "พาเรงคิมา (Parenchyma)",
+                    "คอลเลงคิมา (Collenchyma)",
+                    "ไซเล็ม (Xylem)",
+                    "เอพิเดอร์มิส (Epidermis)"
+                ],
+                correctIndex: 0,
+                explanation: "พาเรงคิมา (Parenchyma) เป็นเนื้อเยื่อพื้นฐานที่พบได้ทั่วไปในพืช มีแวคิวโอลขนาดใหญ่ ทำหน้าที่หลักในการสะสมอาหาร น้ำ หรือสารต่างๆ"
+            },
+            {
+                question: "เซลล์หลักที่ทำหน้าที่ในการ 'ลำเลียงอาหาร' (น้ำตาลซูโครส) ในท่อโฟลเอ็ม (Phloem) คือเซลล์ใด?",
+                options: [
+                    "Vessel member",
+                    "Tracheid",
+                    "Sieve tube member",
+                    "Companion cell"
+                ],
+                correctIndex: 2,
+                explanation: "Sieve tube member (ซีฟทิวบ์เมมเบอร์) เป็นเซลล์หลักในท่อโฟลเอ็มที่ทำหน้าที่ลำเลียงอาหาร โดยมี Companion cell คอยช่วยเหลือในการทำงาน"
+            },
+            {
+                question: "เนื้อเยื่อชนิดใดมีผนังเซลล์ปฐมภูมิ (Primary cell wall) ที่หนาไม่สม่ำเสมอ มักหนาตามมุมเซลล์ ทำหน้าที่ให้ความแข็งแรงแก่ก้านใบและลำต้นอ่อน?",
+                options: [
+                    "ไฟเบอร์ (Fiber)",
+                    "สเกลอรีด (Sclereid)",
+                    "คอลเลงคิมา (Collenchyma)",
+                    "พาเรงคิมา (Parenchyma)"
+                ],
+                correctIndex: 2,
+                explanation: "คอลเลงคิมา (Collenchyma) เป็นเนื้อเยื่อที่ยังมีชีวิต ผนังเซลล์จะหนาไม่สม่ำเสมอตามมุมเซลล์ ช่วยให้ความแข็งแรงและยืดหยุ่นแก่โครงสร้างพืชที่ยังอ่อนอยู่"
+            },
+            {
+                question: "เนื้อเยื่อเจริญเหนือข้อ (Intercalary meristem) มีบทบาทสำคัญอย่างมากในพืชกลุ่มใด ทำให้ปล้องยืดตัวได้รวดเร็ว?",
+                options: [
+                    "พืชใบเลี้ยงคู่ (Dicotyledon)",
+                    "พืชใบเลี้ยงเดี่ยว (Monocotyledon) เช่น หญ้า ไผ่",
+                    "พืชไร้ท่อลำเลียง เช่น มอส",
+                    "พืชเมล็ดเปลือย เช่น สน"
+                ],
+                correctIndex: 1,
+                explanation: "เนื้อเยื่อเจริญเหนือข้อ (Intercalary meristem) พบมากในพืชใบเลี้ยงเดี่ยวจำพวกหญ้า ข้าว ไผ่ อ้อย ทำให้ส่วนของปล้องสามารถยืดตัวยาวขึ้นได้อย่างรวดเร็ว"
+            }
+        ];
+
+        let currentQuestionObj = null;
+        let correctOptionText = "";
+
+        // Load Quiz
+        function loadQuiz() {
+            // Reset state
+            document.getElementById('result').classList.add('hidden');
+            document.getElementById('next-btn-container').classList.add('hidden');
+            document.getElementById('quiz-options').innerHTML = '';
+            
+            // Pick a random question
+            const randomIndex = Math.floor(Math.random() * quizQuestions.length);
+            currentQuestionObj = quizQuestions[randomIndex];
+            correctOptionText = currentQuestionObj.options[currentQuestionObj.correctIndex];
+
+            // Render Question
+            document.getElementById('quiz-question').innerHTML = `<strong>คำถาม:</strong> ${currentQuestionObj.question}`;
+
+            // Create shuffled options
+            let shuffledOptions = [...currentQuestionObj.options];
+            shuffledOptions.sort(() => Math.random() - 0.5);
+
+            // Render Options
+            const optionsContainer = document.getElementById('quiz-options');
+            shuffledOptions.forEach((optText, index) => {
+                const btn = document.createElement('button');
+                btn.className = "option-btn w-full text-left px-5 py-4 rounded-xl border-2 border-slate-200 bg-white text-slate-700 font-medium text-sm sm:text-base flex items-center gap-3";
+                
+                // Add letter (A, B, C, D)
+                const letter = String.fromCharCode(65 + index);
+                
+                btn.innerHTML = `
+                    <div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center font-bold text-slate-500 shrink-0 letter-circle">${letter}</div>
+                    <span>${optText}</span>
+                `;
+                
+                btn.onclick = () => checkAnswer(optText, btn, shuffledOptions);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        // Check Answer
+        function checkAnswer(selectedText, selectedBtn, allOptions) {
+            // Disable all buttons to prevent multiple clicks
+            const allBtns = document.querySelectorAll('.option-btn');
+            allBtns.forEach(btn => btn.disabled = true);
+
+            const isCorrect = (selectedText === correctOptionText);
+            const resultDiv = document.getElementById('result');
+
+            // Highlight buttons
+            allBtns.forEach(btn => {
+                const spanText = btn.querySelector('span').innerText;
+                const circle = btn.querySelector('.letter-circle');
+                
+                if (spanText === correctOptionText) {
+                    if (isCorrect) {
+                        btn.classList.add('selected-correct');
+                        circle.classList.replace('bg-slate-100', 'bg-emerald-600');
+                        circle.classList.replace('text-slate-500', 'text-white');
+                    } else {
+                        // Highlight the correct answer if user chose wrong
+                        btn.classList.add('reveal-correct');
+                        circle.classList.replace('bg-slate-100', 'bg-emerald-100');
+                    }
+                } else if (spanText === selectedText && !isCorrect) {
+                    btn.classList.add('selected-wrong');
+                    circle.classList.replace('bg-slate-100', 'bg-rose-600');
+                    circle.classList.replace('text-slate-500', 'text-white');
+                } else {
+                    btn.style.opacity = '0.5';
+                }
+            });
+
+            // Generate feedback UI
+            let html = '';
+            if (isCorrect) {
+                html = `
+                    <div class="bg-emerald-50 border border-emerald-200 p-5 sm:p-6 rounded-xl">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-emerald-700">ถูกต้องยอดเยี่ยม!</h3>
+                        </div>
+                `;
+            } else {
+                html = `
+                    <div class="bg-rose-50 border border-rose-200 p-5 sm:p-6 rounded-xl">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 rounded-full bg-rose-500 text-white flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-xmark"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-rose-700">ยังไม่ถูกต้อง</h3>
+                        </div>
+                `;
+            }
+
+            // Append Explanation
+            html += `
+                        <div class="mt-4 pt-4 border-t ${isCorrect ? 'border-emerald-200' : 'border-rose-200'}">
+                            <p class="${isCorrect ? 'text-emerald-800' : 'text-rose-800'} text-sm font-bold mb-2">คำอธิบายเพิ่มเติม:</p>
+                            <div class="text-slate-700 bg-white/60 p-4 rounded-lg text-sm sm:text-base leading-relaxed">
+                                ${currentQuestionObj.explanation}
+                            </div>
+                        </div>
+                    </div>
+            `;
+
+            resultDiv.innerHTML = html;
+            resultDiv.classList.remove('hidden');
+            document.getElementById('next-btn-container').classList.remove('hidden');
+
+            setTimeout(() => {
+                resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 100);
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            loadQuiz();
+        });
+    </script>
+</body>
+
+</html>
